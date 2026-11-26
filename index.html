@@ -4,61 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BLIBLI CSI MONITOR — KPI Review & Service Management</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Lenis Smooth Scroll CSS -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
 
   <style>
-    body { 
-      font-family: 'Inter', sans-serif; 
-      background-color: #F0F4F8; 
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #EEF3F8;
       overflow-x: hidden;
     }
     .blibli-blue { background-color: #0095DA; }
     .blibli-blue-dark { background-color: #0072B5; }
     .blibli-text { color: #0095DA; }
-    
-    /* Navigasi Aktif */
-    .nav-active { 
-      background: linear-gradient(90deg, #E6F5FC 0%, rgba(230,245,252,0.3) 100%); 
-      color: #0072B5; 
-      border-right: 4px solid #0095DA; 
-      font-weight: 700; 
+
+    /* Navigasi Sidebar Aktif */
+    .nav-active {
+      background: linear-gradient(90deg, #E6F5FC 0%, rgba(230, 245, 252, 0.25) 100%);
+      color: #0072B5;
+      border-right: 4px solid #0095DA;
+      font-weight: 700;
     }
 
-    /* Word Reveal Styling */
+    /* Word-by-word reveal styling (GSAP) */
     .word-wrap {
       display: inline-block;
       overflow: hidden;
       vertical-align: bottom;
-      margin-right: 0.28em;
+      margin-right: 0.26em;
     }
     .word-inner {
       display: inline-block;
       transform: translateY(115%);
       opacity: 0;
+      will-change: transform, opacity;
     }
 
-    /* Glass & Card Styling */
+    /* Kartu Modern Glassmorphism */
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
       will-change: transform, opacity;
+    }
+
+    /* Horizontal Scroller tanpa scrollbar kasar */
+    #itil-horizontal-viewport {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+    #itil-horizontal-viewport::-webkit-scrollbar {
+      display: none;
+    }
+    #itil-horizontal-viewport:active {
+      cursor: grabbing;
     }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #F1F5F9; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
     @media print {
@@ -66,26 +81,36 @@
       body { background-color: #FFFFFF; }
       main { padding: 0 !important; margin: 0 !important; width: 100% !important; }
       .word-inner { transform: none !important; opacity: 1 !important; }
+      .motion-card { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-[#0095DA] selection:text-white">
 
   <div class="min-h-screen flex flex-col md:flex-row relative">
-    
-    <!-- SIDEBAR NAVIGASI (STICKY ON DESKTOP) -->
-    <aside class="no-print w-full md:w-72 md:h-screen md:sticky md:top-0 bg-white border-r border-slate-200/80 flex flex-col justify-between shrink-0 z-30 shadow-sm">
-      <div class="overflow-y-auto">
-        <!-- Brand Header -->
+    <!-- SIDEBAR NAVIGASI (STICKY & INDEPENDENT CURSOR SCROLL) -->
+    <aside id="sidebar-aside" data-lenis-prevent class="no-print w-full md:w-72 md:h-screen md:sticky md:top-0 bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 z-30 shadow-sm overflow-y-auto">
+      <div>
+        <!-- Brand Header dengan Logo Blibli Asli -->
         <div class="bg-gradient-to-br from-[#0095DA] to-[#0066A1] text-white p-5 relative overflow-hidden">
           <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
           <div class="flex items-center gap-3 relative z-10">
-            <div class="w-10 h-10 rounded-xl bg-white text-[#0095DA] font-extrabold flex items-center justify-center text-xl shadow-md">
-              B
+            <!-- Logo Blibli Resmi (Shopping Bag + Smile) -->
+            <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center shadow-md shrink-0 p-1.5">
+              <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Blibli">
+                <path d="M22 20V16C22 10.4772 26.4772 6 32 6C37.5228 6 42 10.4772 42 16V20" stroke="#0095DA" stroke-width="5" stroke-linecap="round"/>
+                <rect x="10" y="18" width="44" height="40" rx="11" fill="#0095DA"/>
+                <circle cx="24" cy="31" r="3" fill="white"/>
+                <circle cx="40" cy="31" r="3" fill="white"/>
+                <path d="M22 40C24.5 44.5 39.5 44.5 42 40" stroke="white" stroke-width="4" stroke-linecap="round"/>
+              </svg>
             </div>
             <div>
-              <h1 class="font-extrabold text-base tracking-wide leading-tight">BLIBLI CSI MONITOR</h1>
-              <p class="text-xs text-sky-100 font-medium">ITIL Service Lifecycle KPI</p>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-lg tracking-tight lowercase leading-none">blibli</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded">CSI</span>
+              </div>
+              <p class="text-[11px] text-sky-100 font-medium mt-1">ITIL Service Lifecycle KPI</p>
             </div>
           </div>
           <div class="mt-3.5 pt-3 border-t border-white/20 text-[11px] text-sky-50 leading-relaxed relative z-10">
@@ -95,38 +120,38 @@
 
         <!-- Menu Navigasi -->
         <nav class="py-3 space-y-1 text-sm" id="sidebar-nav">
-          <button onclick="switchPage('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>📊</span> <span>Dashboard Utama</span>
           </button>
-          <div class="px-5 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <div class="px-5 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
             Tahapan Siklus Layanan
           </div>
-          <button onclick="switchPage('strategy')" data-page="strategy" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('strategy')" data-page="strategy" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>🎯</span> <span>KPI Service Strategy</span>
           </button>
-          <button onclick="switchPage('design')" data-page="design" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('design')" data-page="design" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>📐</span> <span>KPI Service Design</span>
           </button>
-          <button onclick="switchPage('transition')" data-page="transition" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('transition')" data-page="transition" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>🚀</span> <span>KPI Service Transition</span>
           </button>
-          <button onclick="switchPage('operation')" data-page="operation" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('operation')" data-page="operation" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>⚙️</span> <span>KPI Service Operation</span>
           </button>
-          <button onclick="switchPage('csi')" data-page="csi" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('csi')" data-page="csi" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>🔄</span> <span>KPI CSI &amp; Perbaikan</span>
           </button>
-          <div class="px-5 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          <div class="px-5 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">
             Evaluasi &amp; Pelaporan
           </div>
-          <button onclick="switchPage('reporting')" data-page="reporting" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+          <button onclick="switchPage('reporting')" data-page="reporting" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition">
             <span>📑</span> <span>Service Reporting</span>
           </button>
         </nav>
       </div>
 
       <!-- Footer Kelompok & Reset -->
-      <div class="p-4 border-t border-slate-200 bg-slate-50/90 text-xs text-slate-500 space-y-2">
+      <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500 space-y-2">
         <div class="font-bold text-slate-700">Tim Perancang (Modul 9):</div>
         <ul class="space-y-0.5 text-[11px] text-slate-600">
           <li>• Stefanus Gemilang (72250733)</li>
@@ -134,7 +159,7 @@
           <li>• Hizkia Yogi Prakoso (72250744)</li>
           <li>• Juan Febrianus Lahagu (72250761)</li>
         </ul>
-        <button onclick="resetDemoData()" class="mt-2 w-full py-2 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 font-semibold text-[11px] transition shadow-xs">
+        <button onclick="resetDemoData()" class="mt-2 w-full py-2 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 font-semibold text-[11px] transition">
           ↻ Reset ke Data Awal Demo
         </button>
       </div>
@@ -142,13 +167,13 @@
 
     <!-- KONTEN UTAMA -->
     <main class="flex-1 min-w-0 relative">
-      
-      <!-- 1. PARALLAX HERO BANNER HEADER -->
-      <div id="hero-parallax-wrapper" class="no-print relative overflow-hidden bg-gradient-to-r from-slate-900 via-[#004A77] to-[#0072B5] text-white px-6 py-8 md:px-10 md:py-11 border-b border-slate-200">
-        <!-- Layer Parallax Dekoratif -->
-        <div id="parallax-orb-1" class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#0095DA]/30 blur-3xl pointer-events-none"></div>
+
+      <!-- 1. PARALLAX HEADER BANNER -->
+      <header id="hero-parallax-wrapper" class="no-print relative overflow-hidden bg-gradient-to-r from-slate-900 via-[#004A77] to-[#0072B5] text-white px-6 py-8 md:px-10 md:py-10 border-b border-slate-200">
+        <!-- Lapisan Parallax Dekoratif -->
+        <div id="parallax-orb-1" class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#0095DA]/35 blur-3xl pointer-events-none"></div>
         <div id="parallax-orb-2" class="absolute -bottom-24 left-1/3 w-96 h-64 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
-        <div id="parallax-grid" class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div id="parallax-grid" class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 22px 22px;"></div>
 
         <!-- Konten Header -->
         <div id="parallax-content" class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
@@ -156,7 +181,6 @@
             <span id="page-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-white/15 backdrop-blur-md text-sky-200 border border-white/20 mb-2">
               SERVICE REVIEW
             </span>
-            <!-- Judul dengan Animasi Per Kata -->
             <h2 id="page-title" class="split-words text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
               Dashboard Utama
             </h2>
@@ -165,7 +189,7 @@
             </p>
           </div>
 
-          <div class="flex items-center gap-3 self-start lg:self-center">
+          <div class="flex items-center gap-2 self-start lg:self-center">
             <div class="bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20 flex items-center gap-2">
               <span class="text-xs text-sky-100 pl-2 font-medium">Periode:</span>
               <select id="global-period" onchange="renderCurrentPage()" class="text-sm bg-white text-slate-800 font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
@@ -176,18 +200,18 @@
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <!-- Container Dinamis Halaman -->
+      <!-- Container Dinamis -->
       <div id="app-content" class="p-5 md:p-8 lg:p-10"></div>
     </main>
   </div>
 
   <!-- Toast Notifikasi -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900/95 backdrop-blur-md text-white text-sm px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 transition-all"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900/95 backdrop-blur-md text-white text-sm px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700"></div>
 
   <!-- =======================================================================
-       LIBRARY ANIMASI: LENIS, GSAP + SCROLLTRIGGER, & MOTION ONE
+       LIBRARY ANIMASI: LENIS, GSAP + SCROLLTRIGGER, & MOTION
        ======================================================================= -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -201,13 +225,12 @@
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 1
     });
 
-    // Sinkronisasi Lenis dengan GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => {
       lenis.raf(time * 1000);
@@ -319,7 +342,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       if (window.Motion) {
-        Motion.animate(el, { opacity: [0, 1], y: [15, 0] }, { duration: 0.25 });
+        Motion.animate(el, { opacity: [0, 1], y: [14, 0] }, { duration: 0.25 });
       }
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
@@ -404,14 +427,13 @@
       else if (currentPage === 'csi') container.innerHTML = renderCsiPage();
       else if (currentPage === 'reporting') container.innerHTML = renderReportingPage();
 
-      // Jalankan ulang seluruh animasi (GSAP, ScrollTrigger, Motion) setelah DOM ter-render
       requestAnimationFrame(() => {
         initAllAnimations();
       });
     }
 
     // =========================================================================
-    // 5. RENDER DASHBOARD UTAMA (DENGAN PINNED & HORIZONTAL SCROLL SECTION)
+    // 5. RENDER DASHBOARD UTAMA (CURSOR-INTERACTIVE HORIZONTAL + ALL CARDS VISIBLE)
     // =========================================================================
     function renderDashboard() {
       const allRecords = [
@@ -428,11 +450,11 @@
       const failedItems = allRecords.filter(r => !evaluateStatus(r.actual, r.target, r.op).ok);
 
       const stages = [
-        { key: 'strategy', step: 'TAHAP 01', name: 'Service Strategy', desc: 'Adopsi sinkronisasi stok otomatis, pengurangan pembatalan pesanan, & kepuasan pelanggan.', icon: '🎯' },
-        { key: 'design', step: 'TAHAP 02', name: 'Service Design', desc: 'Audit akurasi stok fisik vs aplikasi (≥99,5%), reliabilitas API, & pre-payment stock lock.', icon: '📐' },
-        { key: 'transition', step: 'TAHAP 03', name: 'Service Transition', desc: 'Regresi pengujian QA mingguan, rilis modul tanpa rollback, & kontrol bug validasi.', icon: '🚀' },
-        { key: 'operation', step: 'TAHAP 04', name: 'Service Operation', desc: 'Penanganan tiket gangguan sinkronisasi (MTTR), respons cepat CS, & tracking refund.', icon: '⚙️' },
-        { key: 'csi', step: 'TAHAP 05', name: 'CSI & Perbaikan', desc: 'Analisis akar masalah (RCA), menekan insiden berulang, & eksekusi siklus PDCA.', icon: '🔄' }
+        { key: 'strategy', step: 'TAHAP 01', name: 'Service Strategy', desc: 'Adopsi sinkronisasi otomatis, penurunan rasio pembatalan stok kosong, & CSAT.', icon: '🎯' },
+        { key: 'design', step: 'TAHAP 02', name: 'Service Design', desc: 'Audit akurasi stok fisik vs aplikasi (≥99,5%), integrasi API/DB, & stock lock.', icon: '📐' },
+        { key: 'transition', step: 'TAHAP 03', name: 'Service Transition', desc: 'Pengujian regresi QA mingguan, rilis modul tanpa rollback, & kontrol bug.', icon: '🚀' },
+        { key: 'operation', step: 'TAHAP 04', name: 'Service Operation', desc: 'Penanganan tiket gangguan sinkronisasi (MTTR), eskalasi CS, & tracking refund.', icon: '⚙️' },
+        { key: 'csi', step: 'TAHAP 05', name: 'CSI & Perbaikan', desc: 'Analisis akar masalah (RCA), menekan insiden berulang, & realisasi PDCA.', icon: '🔄' }
       ];
 
       const horizontalStageCards = stages.map(st => {
@@ -441,13 +463,13 @@
         const pct = list.length ? Math.round((okCount / list.length) * 100) : 0;
         const barColor = pct >= 90 ? 'bg-emerald-500' : pct >= 75 ? 'bg-amber-500' : 'bg-rose-500';
         return `
-          <div onclick="switchPage('${st.key}')" class="motion-card horizontal-panel shrink-0 w-[300px] sm:w-[350px] cursor-pointer glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div onclick="switchPage('${st.key}')" class="motion-card stage-slide-card shrink-0 w-[290px] sm:w-[330px] cursor-pointer glass-card p-6 rounded-2xl flex flex-col justify-between text-slate-800 select-none">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-extrabold tracking-widest text-[#0095DA] bg-sky-50 px-3 py-1 rounded-full">${st.step}</span>
+                <span class="text-[11px] font-extrabold tracking-widest text-[#0095DA] bg-sky-50 px-3 py-1 rounded-full border border-sky-100">${st.step}</span>
                 <span class="text-2xl">${st.icon}</span>
               </div>
-              <h4 class="font-bold text-lg text-slate-900">${st.name}</h4>
+              <h4 class="font-extrabold text-lg text-slate-900">${st.name}</h4>
               <p class="text-xs text-slate-500 mt-2 leading-relaxed">${st.desc}</p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100">
@@ -456,10 +478,10 @@
                 <span class="font-extrabold text-slate-800">${pct}%</span>
               </div>
               <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
               </div>
-              <div class="mt-3 text-xs font-semibold text-[#0095DA] flex items-center justify-between">
-                <span>Buka Detail &amp; Input KPI</span>
+              <div class="mt-3 text-xs font-bold text-[#0095DA] flex items-center justify-between">
+                <span>Buka Input &amp; Detail KPI</span>
                 <span>→</span>
               </div>
             </div>
@@ -482,30 +504,30 @@
       }).join('') : `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">Seluruh indikator KPI pada periode ini telah memenuhi target SLA &amp; OLA.</td></tr>`;
 
       return `
-        <!-- Kartu Ringkasan Atas (Motion Card Stagger + Hover) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+        <!-- Kartu Ringkasan Atas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+          <div class="motion-card glass-card p-6 rounded-2xl">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kepatuhan KPI Keseluruhan</div>
             <div class="mt-3 flex items-baseline gap-2">
               <span class="text-3xl font-extrabold text-[#0095DA]">${rate}%</span>
               <span class="text-xs text-slate-500 font-medium">(${passed} dari ${total} metrik)</span>
             </div>
           </div>
-          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div class="motion-card glass-card p-6 rounded-2xl">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Target Akurasi Stok (SLA)</div>
             <div class="mt-3 flex items-baseline gap-2">
               <span class="text-3xl font-extrabold text-emerald-600">99,6%</span>
               <span class="text-xs text-emerald-700 font-semibold">Target ≥ 99,5%</span>
             </div>
           </div>
-          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div class="motion-card glass-card p-6 rounded-2xl">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Validasi Pra-Pembayaran</div>
             <div class="mt-3 flex items-baseline gap-2">
               <span class="text-3xl font-extrabold text-slate-800">100%</span>
               <span class="text-xs text-slate-500 font-medium">Zero unpaid stock-out</span>
             </div>
           </div>
-          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div class="motion-card glass-card p-6 rounded-2xl">
             <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Indikator Perlu Tindak Lanjut</div>
             <div class="mt-3 flex items-baseline gap-2">
               <span class="text-3xl font-extrabold ${failedItems.length ? 'text-rose-600' : 'text-emerald-600'}">${failedItems.length}</span>
@@ -514,41 +536,47 @@
           </div>
         </div>
 
-        <!-- SECTION PINNED + HORIZONTAL SCROLL UNTUK SIKLUS LAYANAN ITIL -->
-        <section id="itil-horizontal-pin" class="mb-12 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#004A77] p-6 sm:p-8 text-white shadow-xl overflow-hidden">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <!-- PINNED + CURSOR-INTERACTIVE HORIZONTAL SCROLL (TANPA RUANG KOSONG DI BAWAH) -->
+        <section id="itil-horizontal-pin" class="mb-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#004A77] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">INTERACTIVE LIFECYCLE EXPLORER • SCROLL KE BAWAH</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">INTERACTIVE LIFECYCLE EXPLORER • ARAHKAN KURSOR &amp; SCROLL</span>
               <h3 class="split-words text-xl sm:text-2xl font-extrabold text-white mt-1">
                 Kinerja 5 Tahapan Siklus Layanan ITIL Blibli
               </h3>
             </div>
-            <p class="text-xs text-sky-100/80 max-w-sm">
-              Section ini terkunci sementara (Pinned) dan menggulirkan kartu tahapan secara horizontal mengikuti scroll Anda.
-            </p>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="scrollItilTrack(-350)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">← Geser</button>
+              <button type="button" onclick="scrollItilTrack(350)" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">Geser →</button>
+            </div>
           </div>
 
-          <!-- Track Horizontal Scroll -->
-          <div id="itil-horizontal-track" class="flex gap-5 w-max py-2 text-slate-800">
-            ${horizontalStageCards}
+          <!-- Viewport Horizontal Scroll (Cursor-Interacted) -->
+          <div id="itil-horizontal-viewport" class="w-full py-2">
+            <div id="itil-horizontal-track" class="flex gap-5 w-max">
+              ${horizontalStageCards}
+            </div>
+          </div>
+
+          <!-- Progress Bar Indikator Geser Horizontal -->
+          <div class="mt-4 w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="itil-horizontal-progress" class="h-full bg-[#0095DA] rounded-full transition-all duration-150" style="width: 35%"></div>
           </div>
         </section>
 
-        <!-- Daftar Peringatan / Evaluasi CSI -->
+        <!-- Daftar Peringatan / Evaluasi CSI (Langsung Tampil Tanpa Tertutup Ruang Kosong) -->
         <div class="motion-card glass-card rounded-2xl overflow-hidden">
-          <div class="px-6 py-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="split-words font-extrabold text-lg text-slate-900">Daftar Peringatan &amp; Evaluasi Deviasi Target</h3>
               <p class="text-xs text-slate-500 mt-0.5">Metrik yang melewati batas SLA/OLA dan memerlukan langkah perbaikan PDCA</p>
             </div>
-            <button onclick="switchPage('csi')" class="text-xs font-bold text-[#0095DA] hover:text-[#0072B5] transition">
-              Kelola di Menu CSI →
-            </button>
+            <button onclick="switchPage('csi')" class="text-xs font-bold text-[#0095DA] hover:underline">Kelola di Menu CSI →</button>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                   <th class="py-3.5 px-4">Tahapan</th>
                   <th class="py-3.5 px-4">Kode</th>
                   <th class="py-3.5 px-4">Objek / Kasus</th>
@@ -562,6 +590,12 @@
           </div>
         </div>
       `;
+    }
+
+    function scrollItilTrack(delta) {
+      const vp = document.getElementById('itil-horizontal-viewport');
+      if (!vp) return;
+      vp.scrollBy({ left: delta, behavior: 'smooth' });
     }
 
     // =========================================================================
@@ -647,14 +681,14 @@
 
         <!-- TABEL REKAP BAWAH -->
         <div class="motion-card glass-card rounded-2xl overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+          <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <h3 class="split-words font-extrabold text-slate-900">Rekap Data ${PAGE_META[stageKey].title}</h3>
             <span class="text-xs font-semibold text-slate-500">Total: ${records.length} catatan</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                   <th class="py-3.5 px-4">No</th>
                   <th class="py-3.5 px-4">Kode</th>
                   <th class="py-3.5 px-4">Indikator KPI</th>
@@ -844,14 +878,14 @@
 
         <!-- TABEL REKAP OPERASIONAL -->
         <div class="motion-card glass-card rounded-2xl overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+          <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
             <h3 class="split-words font-extrabold text-slate-900">Rekap Data KPI Service Operation — ${activeCfg.label}</h3>
             <span class="text-xs font-semibold text-slate-500">Total: ${filteredOps.length} tiket</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                   <th class="py-3.5 px-4">No</th>
                   <th class="py-3.5 px-4">ID Tiket</th>
                   <th class="py-3.5 px-4">Toko</th>
@@ -1017,13 +1051,13 @@
         </div>
 
         <div class="motion-card glass-card rounded-2xl overflow-hidden">
-          <div class="px-6 py-4 border-b border-slate-200/80">
+          <div class="px-6 py-4 border-b border-slate-200">
             <h3 class="split-words font-extrabold text-slate-900">Register Perbaikan Berkelanjutan (CSI Log)</h3>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                <tr class="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
                   <th class="py-3.5 px-4">No</th>
                   <th class="py-3.5 px-4">Kode</th>
                   <th class="py-3.5 px-4">Indikator CSI</th>
@@ -1255,18 +1289,17 @@
     }
 
     // =========================================================================
-    // 10. ENGINE ANIMASI: PARALLAX, PINNED + HORIZONTAL SCROLL, WORD REVEAL, & MOTION
+    // 10. ENGINE ANIMASI: PARALLAX, CURSOR-AWARE HORIZONTAL PIN, WORD REVEAL, & MOTION
     // =========================================================================
     function initAllAnimations() {
-      // Bersihkan ScrollTrigger lama saat berpindah halaman SPA
       ScrollTrigger.getAll().forEach(t => t.kill());
 
-      // A. PARALLAX EFFECT PADA HERO HEADER (GSAP + ScrollTrigger)
+      // 1. PARALLAX HEADER BANNER (GSAP + ScrollTrigger)
       const heroWrapper = document.getElementById('hero-parallax-wrapper');
       if (heroWrapper) {
         gsap.to('#parallax-orb-1', {
           y: 90,
-          x: -30,
+          x: -35,
           ease: 'none',
           scrollTrigger: {
             trigger: heroWrapper,
@@ -1287,8 +1320,8 @@
           }
         });
         gsap.to('#parallax-content', {
-          y: 35,
-          opacity: 0.75,
+          y: 30,
+          opacity: 0.78,
           ease: 'none',
           scrollTrigger: {
             trigger: heroWrapper,
@@ -1299,7 +1332,7 @@
         });
       }
 
-      // B. JUDUL MUNCUL PER KATA SAAT DI-SCROLL (GSAP + ScrollTrigger)
+      // 2. JUDUL MUNCUL PER KATA SAAT DI-SCROLL (GSAP + ScrollTrigger)
       document.querySelectorAll('.split-words').forEach(heading => {
         const rawText = heading.textContent.trim();
         const words = rawText.split(/\s+/);
@@ -1308,86 +1341,124 @@
           .join(' ');
 
         const innerWords = heading.querySelectorAll('.word-inner');
-        gsap.to(innerWords, {
-          y: '0%',
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.06,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: heading,
-            start: 'top 92%',
-            toggleActions: 'play none none reverse'
+        gsap.fromTo(
+          innerWords,
+          { y: '115%', opacity: 0 },
+          {
+            y: '0%',
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.055,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 95%',
+              once: true
+            }
           }
-        });
+        );
       });
 
-      // C. PINNED SECTION + HORIZONTAL SCROLL (GSAP + ScrollTrigger)
-      const pinSection = document.getElementById('itil-horizontal-pin');
-      const track = document.getElementById('itil-horizontal-track');
-      if (pinSection && track) {
-        const getScrollAmount = () => -(track.scrollWidth - pinSection.clientWidth + 64);
+      // 3. CURSOR-INTERACTIVE HORIZONTAL SCROLL + PINNED SECTION (TANPA SPACER KOSONG DI BAWAH)
+      const pinBox = document.getElementById('itil-horizontal-pin');
+      const hViewport = document.getElementById('itil-horizontal-viewport');
+      const hProgress = document.getElementById('itil-horizontal-progress');
 
-        if (track.scrollWidth > pinSection.clientWidth) {
-          gsap.to(track, {
-            x: getScrollAmount,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: pinSection,
-              start: 'top 14%',
-              end: () => `+=${Math.abs(getScrollAmount()) + 200}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true
-            }
-          });
-        }
+      if (pinBox && hViewport) {
+        // Pinned subtly saat melintas tanpa menambah whitespace kosong di bawah
+        ScrollTrigger.create({
+          trigger: pinBox,
+          start: 'top 12%',
+          end: '+=160',
+          pin: true,
+          pinSpacing: false
+        });
+
+        // Update progress bar saat digeser horizontal
+        const updateProgress = () => {
+          const maxScroll = hViewport.scrollWidth - hViewport.clientWidth;
+          if (maxScroll <= 0) return;
+          const ratio = (hViewport.scrollLeft / maxScroll) * 100;
+          if (hProgress) hProgress.style.width = `${Math.max(20, ratio)}%`;
+        };
+        hViewport.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+
+        // Saat kursor berada di atas kotak ini, wheel scroll menggerakkan track ke samping
+        pinBox.addEventListener('wheel', (e) => {
+          const maxScroll = hViewport.scrollWidth - hViewport.clientWidth;
+          if (maxScroll <= 0) return;
+
+          const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+          const atStart = hViewport.scrollLeft <= 1 && delta < 0;
+          const atEnd = hViewport.scrollLeft >= maxScroll - 1 && delta > 0;
+
+          // Jika belum mentok kiri/kanan, tahan vertical scroll dan geser horizontal sesuai posisi kursor
+          if (!atStart && !atEnd) {
+            e.preventDefault();
+            e.stopPropagation();
+            hViewport.scrollLeft += delta;
+          }
+        }, { passive: false });
+
+        // Drag dengan mouse pada track horizontal
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        hViewport.addEventListener('mousedown', (e) => {
+          isDown = true;
+          startX = e.pageX - hViewport.offsetLeft;
+          scrollStart = hViewport.scrollLeft;
+        });
+        window.addEventListener('mouseup', () => { isDown = false; });
+        hViewport.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - hViewport.offsetLeft;
+          const walk = (x - startX) * 1.4;
+          hViewport.scrollLeft = scrollStart - walk;
+        });
       }
 
-      // D. MOTION ONE: ANIMASI MASUK CARD (STAGGER) & HOVER INTERAKTIF
+      // 4. MOTION: ANIMASI MASUK SEMUA CARD & HOVER INTERAKTIF
       if (window.Motion) {
-        const { animate, hover, inView } = Motion;
+        const { animate, hover } = Motion;
         const cards = document.querySelectorAll('.motion-card');
 
         cards.forEach((card, index) => {
-          // 1. Animasi Masuk saat Card masuk viewport
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(24px) scale(0.98)';
+          // Pastikan SEMUA kotak mendapatkan animasi masuk (tidak ada yang macet di opacity 0)
+          animate(
+            card,
+            { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+            {
+              duration: 0.55,
+              delay: Math.min(index * 0.06, 0.6),
+              easing: [0.22, 1, 0.36, 1]
+            }
+          );
 
-          inView(card, () => {
-            animate(
-              card,
-              { opacity: [0, 1], y: [24, 0], scale: [0.98, 1] },
-              {
-                duration: 0.55,
-                delay: (index % 5) * 0.07,
-                easing: [0.22, 1, 0.36, 1]
-              }
-            );
-          }, { amount: 0.1 });
-
-          // 2. Animasi Hover & Press pada Card
+          // Animasi Hover pada setiap kotak
           hover(card, (element) => {
             animate(
               element,
-              { y: -5, scale: 1.012, boxShadow: '0 18px 35px -10px rgba(0, 149, 218, 0.18)' },
-              { duration: 0.25, easing: 'ease-out' }
+              { y: -5, scale: 1.015, boxShadow: '0 18px 35px -10px rgba(0, 149, 218, 0.22)' },
+              { duration: 0.22, easing: 'ease-out' }
             );
             return () => {
               animate(
                 element,
-                { y: 0, scale: 1, boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)' },
-                { duration: 0.25, easing: 'ease-out' }
+                { y: 0, scale: 1, boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.05)' },
+                { duration: 0.22, easing: 'ease-out' }
               );
             };
           });
         });
       }
 
-      ScrollTrigger.refresh();
+      setTimeout(() => ScrollTrigger.refresh(), 150);
     }
 
-    // Inisialisasi awal aplikasi
+    // Inisialisasi awal
     switchPage('dashboard');
   </script>
 </body>
