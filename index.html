@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLIBLI CSI MONITOR — KPI Review & Service Management</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lenis Smooth Scroll CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+  <style>
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background-color: #F0F4F8; 
+      overflow-x: hidden;
+    }
+    .blibli-blue { background-color: #0095DA; }
+    .blibli-blue-dark { background-color: #0072B5; }
+    .blibli-text { color: #0095DA; }
+    
+    /* Navigasi Aktif */
+    .nav-active { 
+      background: linear-gradient(90deg, #E6F5FC 0%, rgba(230,245,252,0.3) 100%); 
+      color: #0072B5; 
+      border-right: 4px solid #0095DA; 
+      font-weight: 700; 
+    }
+
+    /* Word Reveal Styling */
+    .word-wrap {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      margin-right: 0.28em;
+    }
+    .word-inner {
+      display: inline-block;
+      transform: translateY(115%);
+      opacity: 0;
+    }
+
+    /* Glass & Card Styling */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+      will-change: transform, opacity;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #FFFFFF; }
+      main { padding: 0 !important; margin: 0 !important; width: 100% !important; }
+      .word-inner { transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-[#0095DA] selection:text-white">
+
+  <div class="min-h-screen flex flex-col md:flex-row relative">
+    
+    <!-- SIDEBAR NAVIGASI (STICKY ON DESKTOP) -->
+    <aside class="no-print w-full md:w-72 md:h-screen md:sticky md:top-0 bg-white border-r border-slate-200/80 flex flex-col justify-between shrink-0 z-30 shadow-sm">
+      <div class="overflow-y-auto">
+        <!-- Brand Header -->
+        <div class="bg-gradient-to-br from-[#0095DA] to-[#0066A1] text-white p-5 relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div class="flex items-center gap-3 relative z-10">
+            <div class="w-10 h-10 rounded-xl bg-white text-[#0095DA] font-extrabold flex items-center justify-center text-xl shadow-md">
+              B
+            </div>
+            <div>
+              <h1 class="font-extrabold text-base tracking-wide leading-tight">BLIBLI CSI MONITOR</h1>
+              <p class="text-xs text-sky-100 font-medium">ITIL Service Lifecycle KPI</p>
+            </div>
+          </div>
+          <div class="mt-3.5 pt-3 border-t border-white/20 text-[11px] text-sky-50 leading-relaxed relative z-10">
+            Studi Kasus: Pemeriksaan &amp; Sinkronisasi Stok Pemesanan Aplikasi
+          </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="py-3 space-y-1 text-sm" id="sidebar-nav">
+          <button onclick="switchPage('dashboard')" data-page="dashboard" class="nav-btn w-full flex items-center gap-3 px-5 py-3 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>📊</span> <span>Dashboard Utama</span>
+          </button>
+          <div class="px-5 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            Tahapan Siklus Layanan
+          </div>
+          <button onclick="switchPage('strategy')" data-page="strategy" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>🎯</span> <span>KPI Service Strategy</span>
+          </button>
+          <button onclick="switchPage('design')" data-page="design" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>📐</span> <span>KPI Service Design</span>
+          </button>
+          <button onclick="switchPage('transition')" data-page="transition" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>🚀</span> <span>KPI Service Transition</span>
+          </button>
+          <button onclick="switchPage('operation')" data-page="operation" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>⚙️</span> <span>KPI Service Operation</span>
+          </button>
+          <button onclick="switchPage('csi')" data-page="csi" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>🔄</span> <span>KPI CSI &amp; Perbaikan</span>
+          </button>
+          <div class="px-5 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            Evaluasi &amp; Pelaporan
+          </div>
+          <button onclick="switchPage('reporting')" data-page="reporting" class="nav-btn w-full flex items-center gap-3 px-5 py-2.5 text-left text-slate-600 hover:bg-slate-50 transition-all">
+            <span>📑</span> <span>Service Reporting</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Kelompok & Reset -->
+      <div class="p-4 border-t border-slate-200 bg-slate-50/90 text-xs text-slate-500 space-y-2">
+        <div class="font-bold text-slate-700">Tim Perancang (Modul 9):</div>
+        <ul class="space-y-0.5 text-[11px] text-slate-600">
+          <li>• Stefanus Gemilang (72250733)</li>
+          <li>• Pramudya Dwi Sanota (72250734)</li>
+          <li>• Hizkia Yogi Prakoso (72250744)</li>
+          <li>• Juan Febrianus Lahagu (72250761)</li>
+        </ul>
+        <button onclick="resetDemoData()" class="mt-2 w-full py-2 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 active:scale-[0.98] text-slate-700 font-semibold text-[11px] transition shadow-xs">
+          ↻ Reset ke Data Awal Demo
+        </button>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 min-w-0 relative">
+      
+      <!-- 1. PARALLAX HERO BANNER HEADER -->
+      <div id="hero-parallax-wrapper" class="no-print relative overflow-hidden bg-gradient-to-r from-slate-900 via-[#004A77] to-[#0072B5] text-white px-6 py-8 md:px-10 md:py-11 border-b border-slate-200">
+        <!-- Layer Parallax Dekoratif -->
+        <div id="parallax-orb-1" class="absolute -top-20 -right-16 w-80 h-80 rounded-full bg-[#0095DA]/30 blur-3xl pointer-events-none"></div>
+        <div id="parallax-orb-2" class="absolute -bottom-24 left-1/3 w-96 h-64 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
+        <div id="parallax-grid" class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+        <!-- Konten Header -->
+        <div id="parallax-content" class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span id="page-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-white/15 backdrop-blur-md text-sky-200 border border-white/20 mb-2">
+              SERVICE REVIEW
+            </span>
+            <!-- Judul dengan Animasi Per Kata -->
+            <h2 id="page-title" class="split-words text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Dashboard Utama
+            </h2>
+            <p id="page-subtitle" class="text-sm text-sky-100/90 mt-1.5 max-w-2xl">
+              Ringkasan kinerja SLA, OLA, dan validasi stok aplikasi Blibli
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 self-start lg:self-center">
+            <div class="bg-white/10 backdrop-blur-md p-1.5 rounded-xl border border-white/20 flex items-center gap-2">
+              <span class="text-xs text-sky-100 pl-2 font-medium">Periode:</span>
+              <select id="global-period" onchange="renderCurrentPage()" class="text-sm bg-white text-slate-800 font-semibold rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-sky-400 cursor-pointer">
+                <option value="ALL">Semua Periode (2026)</option>
+                <option value="2026-11" selected>November 2026</option>
+                <option value="2026-10">Oktober 2026</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Container Dinamis Halaman -->
+      <div id="app-content" class="p-5 md:p-8 lg:p-10"></div>
+    </main>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900/95 backdrop-blur-md text-white text-sm px-5 py-3.5 rounded-xl shadow-2xl border border-slate-700 transition-all"></div>
+
+  <!-- =======================================================================
+       LIBRARY ANIMASI: LENIS, GSAP + SCROLLTRIGGER, & MOTION ONE
+       ======================================================================= -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+  <script>
+    // =========================================================================
+    // 0. INISIALISASI LENIS SMOOTH SCROLL & GSAP SCROLLTRIGGER
+    // =========================================================================
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+    });
+
+    // Sinkronisasi Lenis dengan GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // =========================================================================
+    // 1. MASTER DEFINISI KPI (SESUAI PRESENTASI BLIBLI & MODUL 9 ITIL)
+    // =========================================================================
+    const KPI_DEFINITIONS = {
+      strategy: [
+        { code: 'SS-01', name: 'Adopsi Sinkronisasi Stok Otomatis', target: 90, unit: '%', op: '>=', pic: 'Seller Management' },
+        { code: 'SS-02', name: 'Rasio Pembatalan Akibat Stok Kosong', target: 0.5, unit: '%', op: '<', pic: 'Business / Operations' },
+        { code: 'SS-03', name: 'Kepatuhan Penjual Memperbarui Stok', target: 95, unit: '%', op: '>=', pic: 'Seller Management' },
+        { code: 'SS-04', name: 'Tingkat Kepuasan Pelanggan (CSAT)', target: 90, unit: '%', op: '>=', pic: 'Customer Experience' }
+      ],
+      design: [
+        { code: 'SD-01', name: 'Akurasi Informasi Stok (Aplikasi vs Fisik)', target: 99.5, unit: '%', op: '>=', pic: 'Database & Seller Mgmt' },
+        { code: 'SD-02', name: 'Keberhasilan Sinkronisasi Data (API/DB)', target: 99.9, unit: '%', op: '>=', pic: 'Tim Database' },
+        { code: 'SD-03', name: 'Validasi Stok Sebelum Transaksi', target: 100, unit: '%', op: '>=', pic: 'IT / Developer' },
+        { code: 'SD-04', name: 'Kecepatan Notifikasi Perubahan Stok', target: 1, unit: 'Menit', op: '<=', pic: 'IT / Developer' }
+      ],
+      transition: [
+        { code: 'ST-01', name: 'Frekuensi Pengujian Fitur Stok (QA)', target: 1, unit: 'Kali/Minggu', op: '>=', pic: 'Quality Assurance' },
+        { code: 'ST-02', name: 'Keberhasilan Rilis Tanpa Rollback', target: 98, unit: '%', op: '>=', pic: 'IT / Release Mgmt' },
+        { code: 'ST-03', name: 'Tingkat Bug Validasi Pasca-Rilis', target: 1, unit: '%', op: '<', pic: 'QA & Developer' }
+      ],
+      operation_tabs: {
+        sync: { label: 'Gangguan Sinkronisasi', code: 'SO-02', indicator: 'Penyelesaian Gangguan Sinkronisasi (MTTR)', team: 'IT / Developer', target: 2, unit: 'Jam', op: '<=' },
+        cs: { label: 'Keluhan & Eskalasi CS', code: 'SO-03', indicator: 'Respons Awal & Eskalasi Keluhan CS', team: 'Customer Service', target: 10, unit: 'Menit', op: '<=' },
+        update: { label: 'Pembaruan Stok Penjual', code: 'SO-01', indicator: 'Waktu Pembaruan Informasi Stok', team: 'Seller Management', target: 5, unit: 'Menit', op: '<=' },
+        refund: { label: 'Tracking Refund', code: 'SO-05', indicator: 'Pemrosesan Refund Internal (OLA ≤ 2 Hari / SLA ≤ 3 Hari)', team: 'Finance / Refund', target: 2, unit: 'Hari Kerja', op: '<=' }
+      },
+      csi: [
+        { code: 'CSI-01', name: 'Tingkat Penyelesaian Masalah Stok', target: 95, unit: '%', op: '>=', pic: 'Service Manager' },
+        { code: 'CSI-02', name: 'Kejadian Berulang (Incident Recurrence)', target: 5, unit: '%', op: '<', pic: 'IT & Seller Mgmt' },
+        { code: 'CSI-03', name: 'Ketepatan Waktu Service Reporting', target: 100, unit: '%', op: '>=', pic: 'Service Reporting Team' },
+        { code: 'CSI-04', name: 'Realisasi Aksi Perbaikan (PDCA)', target: 85, unit: '%', op: '>=', pic: 'Seluruh Tim OLA' }
+      ]
+    };
+
+    // =========================================================================
+    // 2. DATA AWAL REALISTIS (STUDI KASUS BLIBLI)
+    // =========================================================================
+    const INITIAL_DATA = {
+      strategy: [
+        { id: 101, period: '2026-11', code: 'SS-01', entity: 'Kategori Elektronik & Gadget', pic: 'Seller Management', actual: 92.4, target: 90, unit: '%', op: '>=', note: 'Integrasi API stok berjalan di 462 toko' },
+        { id: 102, period: '2026-11', code: 'SS-02', entity: 'Semua Kategori Marketplace', pic: 'Business / Operations', actual: 0.38, target: 0.5, unit: '%', op: '<', note: 'Turun dari 2,1% sebelum validasi checkout' },
+        { id: 103, period: '2026-11', code: 'SS-03', entity: 'Official Store & Mitra Utama', pic: 'Seller Management', actual: 94.0, target: 95, unit: '%', op: '>=', note: '12 toko terlambat sinkronisasi saat flash sale' },
+        { id: 104, period: '2026-11', code: 'SS-04', entity: 'Survei Pelanggan Checkout', pic: 'Customer Experience', actual: 91.5, target: 90, unit: '%', op: '>=', note: '1.240 responden survei pasca-transaksi' }
+      ],
+      design: [
+        { id: 201, period: '2026-11', code: 'SD-01', entity: 'Audit 1.000 SKU Fast-Moving', pic: 'Database & Seller Mgmt', actual: 99.6, target: 99.5, unit: '%', op: '>=', note: '996 SKU sesuai antara stok fisik & aplikasi' },
+        { id: 202, period: '2026-11', code: 'SD-02', entity: 'Inventory Sync API Gateway', pic: 'Tim Database', actual: 99.92, target: 99.9, unit: '%', op: '>=', note: 'Uptime dan keberhasilan payload webhook' },
+        { id: 203, period: '2026-11', code: 'SD-03', entity: 'Pre-Payment Stock Lock', pic: 'IT / Developer', actual: 100, target: 100, unit: '%', op: '>=', note: 'Seluruh transaksi dikunci sebelum bayar' },
+        { id: 204, period: '2026-11', code: 'SD-04', entity: 'Push Notification Stok Habis', pic: 'IT / Developer', actual: 0.8, target: 1, unit: 'Menit', op: '<=', note: 'Rata-rata 48 detik notifikasi terkirim' }
+      ],
+      transition: [
+        { id: 301, period: '2026-11', code: 'ST-01', entity: 'Regresi Fitur Cek Stok v2.4', pic: 'Quality Assurance', actual: 2, target: 1, unit: 'Kali/Minggu', op: '>=', note: 'Pengujian rutin setiap Selasa & Jumat' },
+        { id: 302, period: '2026-11', code: 'ST-02', entity: 'Deploy Modul Lock Inventory', pic: 'IT / Release Mgmt', actual: 100, target: 98, unit: '%', op: '>=', note: '5 rilis minor sukses tanpa rollback' },
+        { id: 303, period: '2026-11', code: 'ST-03', entity: 'Audit Bug Validasi Cart', pic: 'QA & Developer', actual: 0.4, target: 1, unit: '%', op: '<', note: '1 bug tampilan badge stok teratasi' }
+      ],
+      operation: [
+        { id: 401, period: '2026-11', tab: 'sync', ticket: 'INC-2026-084', store: 'Toko Maju Jaya', team: 'IT / Developer', pic: 'Andi Pratama', start: '2026-11-20T09:15', end: '2026-11-20T10:45', actual: 1.5, target: 2, unit: 'Jam', op: '<=' },
+        { id: 402, period: '2026-11', tab: 'sync', ticket: 'INC-2026-085', store: 'Gadget Nusantara', team: 'IT / Developer', pic: 'Budi Santoso', start: '2026-11-21T11:00', end: '2026-11-21T13:30', actual: 2.5, target: 2, unit: 'Jam', op: '<=' },
+        { id: 403, period: '2026-11', tab: 'cs', ticket: 'CS-2026-112', store: 'Sinar Abadi Store', team: 'Customer Service', pic: 'Sinta Dewi', start: '2026-11-21T14:00', end: '2026-11-21T14:07', actual: 7, target: 10, unit: 'Menit', op: '<=' },
+        { id: 404, period: '2026-11', tab: 'update', ticket: 'UPD-2026-309', store: 'Berkah Elektronik', team: 'Seller Management', pic: 'Rizky Hidayat', start: '2026-11-22T08:10', end: '2026-11-22T08:14', actual: 4, target: 5, unit: 'Menit', op: '<=' },
+        { id: 405, period: '2026-11', tab: 'refund', ticket: 'RFD-2026-041', store: 'Mega Komputer', team: 'Finance / Refund', pic: 'Nadia Putri', start: '2026-11-18T10:00', end: '2026-11-19T15:00', actual: 1.2, target: 2, unit: 'Hari Kerja', op: '<=' }
+      ],
+      csi: [
+        { id: 501, period: '2026-11', code: 'CSI-01', caseId: 'PRB-019', rca: 'Timeout webhook saat lonjakan trafik promo 11.11', actual: 96.5, target: 95, unit: '%', op: '>=', action: 'Penambahan antrean Redis worker & auto-retry' },
+        { id: 502, period: '2026-11', code: 'CSI-02', caseId: 'PRB-020', rca: 'Penjual tidak mengurangi stok saat penjualan offline', actual: 3.2, target: 5, unit: '%', op: '<', action: 'Integrasi POS kasir toko & peringatan otomatis' },
+        { id: 503, period: '2026-11', code: 'CSI-03', caseId: 'RPT-Q4', rca: 'Evaluasi laporan mingguan & bulanan CSI', actual: 100, target: 100, unit: '%', op: '>=', action: 'Otomasi dashboard Service Reporting' },
+        { id: 504, period: '2026-11', code: 'CSI-04', caseId: 'PDCA-11', rca: 'Implementasi validasi stok berlapis di halaman bayar', actual: 88, target: 85, unit: '%', op: '>=', action: '7 dari 8 inisiatif perbaikan selesai diimplementasi' }
+      ]
+    };
+
+    const STORAGE_KEY = 'blibli_csi_monitor_v1';
+    let store = loadStore();
+    let currentPage = 'dashboard';
+    let currentOpTab = 'sync';
+    let editingId = null;
+
+    function loadStore() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_DATA));
+      return JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+
+    function saveStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    }
+
+    function resetDemoData() {
+      if (confirm('Kembalikan seluruh data ke contoh awal presentasi Blibli?')) {
+        store = JSON.parse(JSON.stringify(INITIAL_DATA));
+        saveStore();
+        editingId = null;
+        renderCurrentPage();
+        showToast('Data demo berhasil di-reset.');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (window.Motion) {
+        Motion.animate(el, { opacity: [0, 1], y: [15, 0] }, { duration: 0.25 });
+      }
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 3. EVALUASI STATUS KPI
+    // =========================================================================
+    function evaluateStatus(actual, target, op) {
+      const a = parseFloat(actual);
+      const t = parseFloat(target);
+      if (isNaN(a) || isNaN(t)) return { label: 'N/A', cls: 'bg-slate-100 text-slate-600', ok: false };
+
+      let ok = false;
+      let warning = false;
+
+      if (op === '>=') {
+        ok = a >= t;
+        warning = !ok && a >= t * 0.95;
+      } else if (op === '<=') {
+        ok = a <= t;
+        warning = !ok && a <= t * 1.15;
+      } else if (op === '<') {
+        ok = a < t;
+        warning = !ok && a <= t * 1.15;
+      }
+
+      if (ok) return { label: 'Tercapai (OK)', cls: 'bg-emerald-100 text-emerald-800 border border-emerald-200', ok: true };
+      if (warning) return { label: 'Mendekati Batas', cls: 'bg-amber-100 text-amber-800 border border-amber-200', ok: false };
+      return { label: 'Evaluasi (Over)', cls: 'bg-rose-100 text-rose-800 border border-rose-200', ok: false };
+    }
+
+    function filterByPeriod(items) {
+      const p = document.getElementById('global-period')?.value || 'ALL';
+      if (p === 'ALL') return items;
+      return items.filter(item => item.period === p);
+    }
+
+    // =========================================================================
+    // 4. NAVIGASI HALAMAN
+    // =========================================================================
+    const PAGE_META = {
+      dashboard: { badge: 'EXECUTIVE OVERVIEW', title: 'Dashboard Utama', sub: 'Ringkasan pencapaian SLA, OLA, dan validasi stok pada seluruh siklus ITIL' },
+      strategy: { badge: 'TAHAP 1 • SERVICE STRATEGY', title: 'KPI Service Strategy', sub: 'Pengukuran adopsi sinkronisasi otomatis, penurunan pembatalan, dan CSAT' },
+      design: { badge: 'TAHAP 2 • SERVICE DESIGN', title: 'KPI Service Design', sub: 'Audit akurasi stok fisik vs aplikasi, integrasi API, dan validasi pra-pembayaran' },
+      transition: { badge: 'TAHAP 3 • SERVICE TRANSITION', title: 'KPI Service Transition', sub: 'Kontrol kualitas rilis fitur stok, pengujian mingguan QA, dan pemantauan bug' },
+      operation: { badge: 'TAHAP 4 • SERVICE OPERATION', title: 'KPI Service Operation', sub: 'Pencatatan operasional harian: gangguan sinkronisasi, keluhan CS, pembaruan stok, dan refund' },
+      csi: { badge: 'TAHAP 5 • CONTINUAL SERVICE IMPROVEMENT', title: 'KPI CSI & Perbaikan (PDCA)', sub: 'Pelacakan akar masalah (RCA), insiden berulang, dan realisasi rencana perbaikan' },
+      reporting: { badge: 'PROCESS EVALUATION', title: 'Service Reporting', sub: 'Laporan kinerja layanan terstruktur tingkat Operational, Tactical, dan Strategic' }
+    };
+
+    function switchPage(page) {
+      currentPage = page;
+      editingId = null;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('nav-active', btn.dataset.page === page);
+      });
+
+      const meta = PAGE_META[page];
+      document.getElementById('page-badge').textContent = meta.badge;
+      document.getElementById('page-title').textContent = meta.title;
+      document.getElementById('page-subtitle').textContent = meta.sub;
+
+      lenis.scrollTo(0, { immediate: true });
+      renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+      const container = document.getElementById('app-content');
+      if (currentPage === 'dashboard') container.innerHTML = renderDashboard();
+      else if (['strategy', 'design', 'transition'].includes(currentPage)) container.innerHTML = renderStandardKpiPage(currentPage);
+      else if (currentPage === 'operation') container.innerHTML = renderOperationPage();
+      else if (currentPage === 'csi') container.innerHTML = renderCsiPage();
+      else if (currentPage === 'reporting') container.innerHTML = renderReportingPage();
+
+      // Jalankan ulang seluruh animasi (GSAP, ScrollTrigger, Motion) setelah DOM ter-render
+      requestAnimationFrame(() => {
+        initAllAnimations();
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDER DASHBOARD UTAMA (DENGAN PINNED & HORIZONTAL SCROLL SECTION)
+    // =========================================================================
+    function renderDashboard() {
+      const allRecords = [
+        ...filterByPeriod(store.strategy).map(x => ({ ...x, stage: 'Service Strategy' })),
+        ...filterByPeriod(store.design).map(x => ({ ...x, stage: 'Service Design' })),
+        ...filterByPeriod(store.transition).map(x => ({ ...x, stage: 'Service Transition' })),
+        ...filterByPeriod(store.operation).map(x => ({ ...x, stage: 'Service Operation', code: KPI_DEFINITIONS.operation_tabs[x.tab].code, entity: x.ticket + ' - ' + x.store })),
+        ...filterByPeriod(store.csi).map(x => ({ ...x, stage: 'CSI & Perbaikan', entity: x.caseId }))
+      ];
+
+      const total = allRecords.length;
+      const passed = allRecords.filter(r => evaluateStatus(r.actual, r.target, r.op).ok).length;
+      const rate = total ? ((passed / total) * 100).toFixed(1) : '0.0';
+      const failedItems = allRecords.filter(r => !evaluateStatus(r.actual, r.target, r.op).ok);
+
+      const stages = [
+        { key: 'strategy', step: 'TAHAP 01', name: 'Service Strategy', desc: 'Adopsi sinkronisasi stok otomatis, pengurangan pembatalan pesanan, & kepuasan pelanggan.', icon: '🎯' },
+        { key: 'design', step: 'TAHAP 02', name: 'Service Design', desc: 'Audit akurasi stok fisik vs aplikasi (≥99,5%), reliabilitas API, & pre-payment stock lock.', icon: '📐' },
+        { key: 'transition', step: 'TAHAP 03', name: 'Service Transition', desc: 'Regresi pengujian QA mingguan, rilis modul tanpa rollback, & kontrol bug validasi.', icon: '🚀' },
+        { key: 'operation', step: 'TAHAP 04', name: 'Service Operation', desc: 'Penanganan tiket gangguan sinkronisasi (MTTR), respons cepat CS, & tracking refund.', icon: '⚙️' },
+        { key: 'csi', step: 'TAHAP 05', name: 'CSI & Perbaikan', desc: 'Analisis akar masalah (RCA), menekan insiden berulang, & eksekusi siklus PDCA.', icon: '🔄' }
+      ];
+
+      const horizontalStageCards = stages.map(st => {
+        const list = filterByPeriod(store[st.key]);
+        const okCount = list.filter(i => evaluateStatus(i.actual, i.target, i.op).ok).length;
+        const pct = list.length ? Math.round((okCount / list.length) * 100) : 0;
+        const barColor = pct >= 90 ? 'bg-emerald-500' : pct >= 75 ? 'bg-amber-500' : 'bg-rose-500';
+        return `
+          <div onclick="switchPage('${st.key}')" class="motion-card horizontal-panel shrink-0 w-[300px] sm:w-[350px] cursor-pointer glass-card p-6 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-extrabold tracking-widest text-[#0095DA] bg-sky-50 px-3 py-1 rounded-full">${st.step}</span>
+                <span class="text-2xl">${st.icon}</span>
+              </div>
+              <h4 class="font-bold text-lg text-slate-900">${st.name}</h4>
+              <p class="text-xs text-slate-500 mt-2 leading-relaxed">${st.desc}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="text-slate-500 font-medium">Kepatuhan Target (${okCount}/${list.length} KPI)</span>
+                <span class="font-extrabold text-slate-800">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <div class="mt-3 text-xs font-semibold text-[#0095DA] flex items-center justify-between">
+                <span>Buka Detail &amp; Input KPI</span>
+                <span>→</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const alertRows = failedItems.length ? failedItems.map(item => {
+        const st = evaluateStatus(item.actual, item.target, item.op);
+        return `
+          <tr class="border-b border-slate-100 hover:bg-sky-50/50 transition">
+            <td class="py-3.5 px-4 font-semibold text-xs text-[#0072B5]">${escapeHtml(item.stage)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold">${escapeHtml(item.code)}</td>
+            <td class="py-3.5 px-4 text-sm">${escapeHtml(item.entity)}</td>
+            <td class="py-3.5 px-4 text-sm font-bold">${item.actual} ${escapeHtml(item.unit)}</td>
+            <td class="py-3.5 px-4 text-sm text-slate-500">${escapeHtml(item.op)} ${item.target} ${escapeHtml(item.unit)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span></td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="6" class="py-8 text-center text-sm text-slate-500">Seluruh indikator KPI pada periode ini telah memenuhi target SLA &amp; OLA.</td></tr>`;
+
+      return `
+        <!-- Kartu Ringkasan Atas (Motion Card Stagger + Hover) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kepatuhan KPI Keseluruhan</div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-[#0095DA]">${rate}%</span>
+              <span class="text-xs text-slate-500 font-medium">(${passed} dari ${total} metrik)</span>
+            </div>
+          </div>
+          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Target Akurasi Stok (SLA)</div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-emerald-600">99,6%</span>
+              <span class="text-xs text-emerald-700 font-semibold">Target ≥ 99,5%</span>
+            </div>
+          </div>
+          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Validasi Pra-Pembayaran</div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold text-slate-800">100%</span>
+              <span class="text-xs text-slate-500 font-medium">Zero unpaid stock-out</span>
+            </div>
+          </div>
+          <div class="motion-card glass-card p-6 rounded-2xl relative overflow-hidden">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Indikator Perlu Tindak Lanjut</div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-3xl font-extrabold ${failedItems.length ? 'text-rose-600' : 'text-emerald-600'}">${failedItems.length}</span>
+              <span class="text-xs text-slate-500 font-medium">Item evaluasi CSI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION PINNED + HORIZONTAL SCROLL UNTUK SIKLUS LAYANAN ITIL -->
+        <section id="itil-horizontal-pin" class="mb-12 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#004A77] p-6 sm:p-8 text-white shadow-xl overflow-hidden">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">INTERACTIVE LIFECYCLE EXPLORER • SCROLL KE BAWAH</span>
+              <h3 class="split-words text-xl sm:text-2xl font-extrabold text-white mt-1">
+                Kinerja 5 Tahapan Siklus Layanan ITIL Blibli
+              </h3>
+            </div>
+            <p class="text-xs text-sky-100/80 max-w-sm">
+              Section ini terkunci sementara (Pinned) dan menggulirkan kartu tahapan secara horizontal mengikuti scroll Anda.
+            </p>
+          </div>
+
+          <!-- Track Horizontal Scroll -->
+          <div id="itil-horizontal-track" class="flex gap-5 w-max py-2 text-slate-800">
+            ${horizontalStageCards}
+          </div>
+        </section>
+
+        <!-- Daftar Peringatan / Evaluasi CSI -->
+        <div class="motion-card glass-card rounded-2xl overflow-hidden">
+          <div class="px-6 py-5 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="split-words font-extrabold text-lg text-slate-900">Daftar Peringatan &amp; Evaluasi Deviasi Target</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Metrik yang melewati batas SLA/OLA dan memerlukan langkah perbaikan PDCA</p>
+            </div>
+            <button onclick="switchPage('csi')" class="text-xs font-bold text-[#0095DA] hover:text-[#0072B5] transition">
+              Kelola di Menu CSI →
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3.5 px-4">Tahapan</th>
+                  <th class="py-3.5 px-4">Kode</th>
+                  <th class="py-3.5 px-4">Objek / Kasus</th>
+                  <th class="py-3.5 px-4">Capaian</th>
+                  <th class="py-3.5 px-4">Target</th>
+                  <th class="py-3.5 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody>${alertRows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. HALAMAN KPI STRATEGY, DESIGN, & TRANSITION
+    // =========================================================================
+    function renderStandardKpiPage(stageKey) {
+      const defs = KPI_DEFINITIONS[stageKey];
+      const records = filterByPeriod(store[stageKey]);
+      const defaultDef = defs[0];
+
+      const optionsHtml = defs.map(d => `<option value="${d.code}">${d.code} — ${d.name}</option>`).join('');
+
+      const rowsHtml = records.map((r, idx) => {
+        const def = defs.find(d => d.code === r.code) || { name: r.code };
+        const st = evaluateStatus(r.actual, r.target, r.op);
+        const isEditing = editingId === r.id;
+        return `
+          <tr onclick="loadStandardToForm('${stageKey}', ${r.id})" class="cursor-pointer border-b border-slate-100 hover:bg-sky-50/70 transition ${isEditing ? 'bg-sky-50 ring-1 ring-inset ring-sky-400' : ''}">
+            <td class="py-3.5 px-4 text-xs text-slate-500">${idx + 1}</td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-[#0072B5]">${escapeHtml(r.code)}</td>
+            <td class="py-3.5 px-4 text-sm font-semibold text-slate-800">${escapeHtml(def.name)}</td>
+            <td class="py-3.5 px-4 text-sm text-slate-600">${escapeHtml(r.entity)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.pic)}</td>
+            <td class="py-3.5 px-4 text-sm font-extrabold">${r.actual} ${escapeHtml(r.unit)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.op)} ${r.target} ${escapeHtml(r.unit)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span></td>
+            <td class="py-3.5 px-4 text-right" onclick="event.stopPropagation()">
+              <button onclick="deleteRecord('${stageKey}', ${r.id})" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <!-- FORM INPUT ATAS -->
+        <div class="motion-card glass-card p-6 rounded-2xl mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <h3 class="split-words font-extrabold text-lg text-slate-900">Form Input &amp; Review ${PAGE_META[stageKey].title}</h3>
+            <span class="text-xs text-slate-500">Klik baris pada tabel di bawah untuk melakukan <strong>EDIT</strong></span>
+          </div>
+          <form id="std-form" onsubmit="event.preventDefault(); handleSaveStandard('${stageKey}', false);" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Indikator KPI</label>
+              <select id="f-code" onchange="onSelectStandardKpi('${stageKey}')" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Penanggung Jawab (Tim)</label>
+              <input id="f-pic" type="text" value="${escapeHtml(defaultDef.pic)}" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-slate-50" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Target SLA / OLA (Otomatis)</label>
+              <input id="f-target-display" type="text" readonly value="${defaultDef.op} ${defaultDef.target} ${defaultDef.unit}" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-slate-100 font-bold text-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Objek Pengukuran / Ruang Lingkup</label>
+              <input id="f-entity" type="text" required placeholder="Contoh: Audit 500 SKU Elektronik" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nilai Capaian Aktual (<span id="f-unit-label">${defaultDef.unit}</span>)</label>
+              <input id="f-actual" type="number" step="any" required placeholder="Masukkan angka capaian" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Evaluasi</label>
+              <input id="f-note" type="text" placeholder="Keterangan hasil pengukuran" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+
+            <!-- TOMBOL AKSI MODUL 9 -->
+            <div class="md:col-span-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-3">
+              <button type="submit" ${editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0095DA] hover:bg-[#0072B5] disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+                SIMPAN
+              </button>
+              <button type="button" onclick="handleSaveStandard('${stageKey}', true)" ${!editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+                EDIT
+              </button>
+              <button type="button" onclick="cancelEdit()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
+                CANCEL
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TABEL REKAP BAWAH -->
+        <div class="motion-card glass-card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+            <h3 class="split-words font-extrabold text-slate-900">Rekap Data ${PAGE_META[stageKey].title}</h3>
+            <span class="text-xs font-semibold text-slate-500">Total: ${records.length} catatan</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3.5 px-4">No</th>
+                  <th class="py-3.5 px-4">Kode</th>
+                  <th class="py-3.5 px-4">Indikator KPI</th>
+                  <th class="py-3.5 px-4">Objek Ukur</th>
+                  <th class="py-3.5 px-4">PIC</th>
+                  <th class="py-3.5 px-4">Aktual</th>
+                  <th class="py-3.5 px-4">Target</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="9" class="py-8 text-center text-sm text-slate-400">Belum ada data pada periode ini.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function onSelectStandardKpi(stageKey) {
+      const code = document.getElementById('f-code').value;
+      const def = KPI_DEFINITIONS[stageKey].find(d => d.code === code);
+      if (def) {
+        document.getElementById('f-pic').value = def.pic;
+        document.getElementById('f-target-display').value = `${def.op} ${def.target} ${def.unit}`;
+        document.getElementById('f-unit-label').textContent = def.unit;
+      }
+    }
+
+    function handleSaveStandard(stageKey, isEdit) {
+      const code = document.getElementById('f-code').value;
+      const def = KPI_DEFINITIONS[stageKey].find(d => d.code === code);
+      const pic = document.getElementById('f-pic').value.trim();
+      const entity = document.getElementById('f-entity').value.trim();
+      const actual = parseFloat(document.getElementById('f-actual').value);
+      const note = document.getElementById('f-note').value.trim();
+
+      if (!entity || isNaN(actual)) {
+        showToast('Mohon lengkapi objek pengukuran dan nilai capaian.');
+        return;
+      }
+
+      const periodVal = document.getElementById('global-period').value;
+      const period = periodVal === 'ALL' ? '2026-11' : periodVal;
+
+      if (isEdit && editingId) {
+        const idx = store[stageKey].findIndex(x => x.id === editingId);
+        if (idx !== -1) {
+          store[stageKey][idx] = { ...store[stageKey][idx], code, pic, entity, actual, target: def.target, unit: def.unit, op: def.op, note };
+          showToast('Data KPI berhasil diperbarui.');
+        }
+      } else {
+        store[stageKey].unshift({
+          id: Date.now(),
+          period,
+          code,
+          pic,
+          entity,
+          actual,
+          target: def.target,
+          unit: def.unit,
+          op: def.op,
+          note
+        });
+        showToast('Data KPI baru berhasil disimpan.');
+      }
+
+      editingId = null;
+      saveStore();
+      renderCurrentPage();
+    }
+
+    function loadStandardToForm(stageKey, id) {
+      const item = store[stageKey].find(x => x.id === id);
+      if (!item) return;
+      editingId = id;
+      renderCurrentPage();
+      document.getElementById('f-code').value = item.code;
+      onSelectStandardKpi(stageKey);
+      document.getElementById('f-pic').value = item.pic;
+      document.getElementById('f-entity').value = item.entity;
+      document.getElementById('f-actual').value = item.actual;
+      document.getElementById('f-note').value = item.note || '';
+    }
+
+    // =========================================================================
+    // 7. HALAMAN KPI SERVICE OPERATION
+    // =========================================================================
+    function renderOperationPage() {
+      const tabs = KPI_DEFINITIONS.operation_tabs;
+      const activeCfg = tabs[currentOpTab];
+      const allOps = filterByPeriod(store.operation);
+      const filteredOps = allOps.filter(x => x.tab === currentOpTab);
+
+      const tabsHtml = Object.entries(tabs).map(([key, cfg]) => {
+        const active = key === currentOpTab;
+        return `
+          <button onclick="switchOpTab('${key}')" class="px-4 py-3 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 transition ${
+            active ? 'border-[#0095DA] text-[#0072B5] bg-sky-50/80' : 'border-transparent text-slate-500 hover:text-slate-800'
+          }">
+            ${cfg.label}
+          </button>
+        `;
+      }).join('');
+
+      const rowsHtml = filteredOps.map((r, idx) => {
+        const st = evaluateStatus(r.actual, r.target, r.op);
+        const isEditing = editingId === r.id;
+        return `
+          <tr onclick="loadOpToForm(${r.id})" class="cursor-pointer border-b border-slate-100 hover:bg-sky-50/70 transition ${isEditing ? 'bg-sky-50 ring-1 ring-inset ring-sky-400' : ''}">
+            <td class="py-3.5 px-4 text-xs text-slate-500">${idx + 1}</td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-[#0072B5]">${escapeHtml(r.ticket)}</td>
+            <td class="py-3.5 px-4 text-sm font-semibold">${escapeHtml(r.store)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${escapeHtml(r.team)}</td>
+            <td class="py-3.5 px-4 text-sm">${escapeHtml(r.pic)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.start.replace('T', ' '))}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.end.replace('T', ' '))}</td>
+            <td class="py-3.5 px-4 text-sm font-extrabold">${r.actual} ${escapeHtml(r.unit)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-500">≤ ${r.target} ${escapeHtml(r.unit)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span></td>
+            <td class="py-3.5 px-4 text-right" onclick="event.stopPropagation()">
+              <button onclick="deleteRecord('operation', ${r.id})" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <!-- Sub-Tab Navigasi Service Operation -->
+        <div class="flex flex-wrap gap-1 border-b border-slate-200 mb-6 bg-white px-3 pt-2 rounded-t-2xl shadow-xs">
+          ${tabsHtml}
+        </div>
+
+        <!-- FORM PENCATATAN OPERASIONAL -->
+        <div class="motion-card glass-card p-6 rounded-2xl mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-mono font-bold text-[#0095DA]">${activeCfg.code}</span>
+              <h3 class="split-words font-extrabold text-lg text-slate-900">Form Pencatatan: ${activeCfg.indicator}</h3>
+            </div>
+            <span class="text-xs bg-sky-50 text-[#0072B5] border border-sky-200 px-3 py-1.5 rounded-full font-semibold">
+              Target OLA/SLA: <strong>≤ ${activeCfg.target} ${activeCfg.unit}</strong>
+            </span>
+          </div>
+
+          <form onsubmit="event.preventDefault(); handleSaveOp(false);" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Tim OLA</label>
+              <input id="op-team" type="text" readonly value="${escapeHtml(activeCfg.team)}" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm bg-slate-100 font-bold text-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ID Tiket / Kasus</label>
+              <input id="op-ticket" type="text" required placeholder="Contoh: INC-2026-099" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Toko / Penjual</label>
+              <input id="op-store" type="text" required placeholder="Contoh: Toko Maju Jaya" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Teknisi / Petugas</label>
+              <input id="op-pic" type="text" required placeholder="Nama petugas pelaksana" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Terima / Mulai</label>
+              <input id="op-start" type="datetime-local" required value="2026-11-23T09:00" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Waktu Selesai</label>
+              <input id="op-end" type="datetime-local" required value="2026-11-23T09:08" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+            </div>
+
+            <div class="md:col-span-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <button type="submit" ${editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0095DA] hover:bg-[#0072B5] disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+                  SIMPAN
+                </button>
+                <button type="button" onclick="handleSaveOp(true)" ${!editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+                  EDIT
+                </button>
+                <button type="button" onclick="cancelEdit()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-200 hover:bg-slate-300 transition">
+                  CANCEL
+                </button>
+              </div>
+              <span class="text-xs text-slate-500">*Durasi (${activeCfg.unit}) dihitung otomatis dari selisih Waktu Terima &amp; Selesai</span>
+            </div>
+          </form>
+        </div>
+
+        <!-- TABEL REKAP OPERASIONAL -->
+        <div class="motion-card glass-card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+            <h3 class="split-words font-extrabold text-slate-900">Rekap Data KPI Service Operation — ${activeCfg.label}</h3>
+            <span class="text-xs font-semibold text-slate-500">Total: ${filteredOps.length} tiket</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3.5 px-4">No</th>
+                  <th class="py-3.5 px-4">ID Tiket</th>
+                  <th class="py-3.5 px-4">Toko</th>
+                  <th class="py-3.5 px-4">Tim OLA</th>
+                  <th class="py-3.5 px-4">Petugas</th>
+                  <th class="py-3.5 px-4">Mulai</th>
+                  <th class="py-3.5 px-4">Selesai</th>
+                  <th class="py-3.5 px-4">Durasi</th>
+                  <th class="py-3.5 px-4">Target</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="11" class="py-8 text-center text-sm text-slate-400">Belum ada tiket pada kategori ini.</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchOpTab(tabKey) {
+      currentOpTab = tabKey;
+      editingId = null;
+      renderCurrentPage();
+    }
+
+    function calculateDuration(startStr, endStr, unit) {
+      const start = new Date(startStr);
+      const end = new Date(endStr);
+      const diffMs = Math.max(0, end - start);
+      if (unit === 'Menit') return Math.round((diffMs / 60000) * 10) / 10;
+      if (unit === 'Jam') return Math.round((diffMs / 3600000) * 100) / 100;
+      if (unit === 'Hari Kerja') return Math.round((diffMs / 86400000) * 10) / 10;
+      return 0;
+    }
+
+    function handleSaveOp(isEdit) {
+      const cfg = KPI_DEFINITIONS.operation_tabs[currentOpTab];
+      const ticket = document.getElementById('op-ticket').value.trim();
+      const storeName = document.getElementById('op-store').value.trim();
+      const pic = document.getElementById('op-pic').value.trim();
+      const start = document.getElementById('op-start').value;
+      const end = document.getElementById('op-end').value;
+
+      if (!ticket || !storeName || !pic || !start || !end) {
+        showToast('Mohon lengkapi seluruh kolom pencatatan.');
+        return;
+      }
+      if (new Date(end) < new Date(start)) {
+        showToast('Waktu Selesai tidak boleh lebih awal dari Waktu Terima.');
+        return;
+      }
+
+      const actual = calculateDuration(start, end, cfg.unit);
+      const periodVal = document.getElementById('global-period').value;
+      const period = periodVal === 'ALL' ? '2026-11' : periodVal;
+
+      if (isEdit && editingId) {
+        const idx = store.operation.findIndex(x => x.id === editingId);
+        if (idx !== -1) {
+          store.operation[idx] = { ...store.operation[idx], ticket, store: storeName, pic, start, end, actual };
+          showToast('Data operasional berhasil diperbarui.');
+        }
+      } else {
+        store.operation.unshift({
+          id: Date.now(),
+          period,
+          tab: currentOpTab,
+          ticket,
+          store: storeName,
+          team: cfg.team,
+          pic,
+          start,
+          end,
+          actual,
+          target: cfg.target,
+          unit: cfg.unit,
+          op: cfg.op
+        });
+        showToast(`Tiket ${ticket} tersimpan (Durasi: ${actual} ${cfg.unit}).`);
+      }
+
+      editingId = null;
+      saveStore();
+      renderCurrentPage();
+    }
+
+    function loadOpToForm(id) {
+      const item = store.operation.find(x => x.id === id);
+      if (!item) return;
+      editingId = id;
+      renderCurrentPage();
+      document.getElementById('op-ticket').value = item.ticket;
+      document.getElementById('op-store').value = item.store;
+      document.getElementById('op-pic').value = item.pic;
+      document.getElementById('op-start').value = item.start;
+      document.getElementById('op-end').value = item.end;
+    }
+
+    // =========================================================================
+    // 8. HALAMAN KPI CSI & PERBAIKAN (PDCA)
+    // =========================================================================
+    function renderCsiPage() {
+      const defs = KPI_DEFINITIONS.csi;
+      const records = filterByPeriod(store.csi);
+      const optionsHtml = defs.map(d => `<option value="${d.code}">${d.code} — ${d.name}</option>`).join('');
+
+      const rowsHtml = records.map((r, idx) => {
+        const def = defs.find(d => d.code === r.code) || { name: r.code };
+        const st = evaluateStatus(r.actual, r.target, r.op);
+        const isEditing = editingId === r.id;
+        return `
+          <tr onclick="loadCsiToForm(${r.id})" class="cursor-pointer border-b border-slate-100 hover:bg-sky-50/70 transition ${isEditing ? 'bg-sky-50 ring-1 ring-inset ring-sky-400' : ''}">
+            <td class="py-3.5 px-4 text-xs text-slate-500">${idx + 1}</td>
+            <td class="py-3.5 px-4 font-mono text-xs font-bold text-[#0072B5]">${escapeHtml(r.code)}</td>
+            <td class="py-3.5 px-4 text-sm font-semibold">${escapeHtml(def.name)}</td>
+            <td class="py-3.5 px-4 font-mono text-xs">${escapeHtml(r.caseId)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 max-w-xs">${escapeHtml(r.rca)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-700 max-w-xs">${escapeHtml(r.action)}</td>
+            <td class="py-3.5 px-4 text-sm font-extrabold">${r.actual} ${escapeHtml(r.unit)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span></td>
+            <td class="py-3.5 px-4 text-right" onclick="event.stopPropagation()">
+              <button onclick="deleteRecord('csi', ${r.id})" class="text-xs font-semibold text-rose-600 hover:underline">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="motion-card glass-card p-6 rounded-2xl mb-6">
+          <h3 class="split-words font-extrabold text-lg text-slate-900 mb-4 pb-3 border-b border-slate-100">Form Evaluasi Masalah &amp; Langkah Perbaikan (7 Langkah CSI)</h3>
+          <form onsubmit="event.preventDefault(); handleSaveCsi(false);" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Indikator KPI CSI</label>
+              <select id="csi-code" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">ID Kasus / Problem / PDCA</label>
+              <input id="csi-case" type="text" required placeholder="Contoh: PRB-021" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Capaian Aktual (%)</label>
+              <input id="csi-actual" type="number" step="any" required placeholder="Contoh: 96" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+            </div>
+            <div class="md:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Analisis Akar Masalah (Root Cause Analysis)</label>
+                <input id="csi-rca" type="text" required placeholder="Penyebab ketidaksesuaian stok" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Langkah Perubahan / Rencana Perbaikan</label>
+                <input id="csi-action" type="text" required placeholder="Tindakan perbaikan yang diimplementasikan" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+              </div>
+            </div>
+            <div class="md:col-span-3 pt-3 border-t border-slate-100 flex items-center gap-3">
+              <button type="submit" ${editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#0095DA] hover:bg-[#0072B5] disabled:opacity-40 transition shadow-sm">SIMPAN</button>
+              <button type="button" onclick="handleSaveCsi(true)" ${!editingId ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 disabled:opacity-40 transition shadow-sm">EDIT</button>
+              <button type="button" onclick="cancelEdit()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-700 bg-slate-200 hover:bg-slate-300 transition">CANCEL</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="motion-card glass-card rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200/80">
+            <h3 class="split-words font-extrabold text-slate-900">Register Perbaikan Berkelanjutan (CSI Log)</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50/90 text-slate-500 text-xs uppercase border-b border-slate-200">
+                  <th class="py-3.5 px-4">No</th>
+                  <th class="py-3.5 px-4">Kode</th>
+                  <th class="py-3.5 px-4">Indikator CSI</th>
+                  <th class="py-3.5 px-4">ID Kasus</th>
+                  <th class="py-3.5 px-4">Root Cause (RCA)</th>
+                  <th class="py-3.5 px-4">Langkah Perubahan</th>
+                  <th class="py-3.5 px-4">Capaian</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSaveCsi(isEdit) {
+      const code = document.getElementById('csi-code').value;
+      const def = KPI_DEFINITIONS.csi.find(d => d.code === code);
+      const caseId = document.getElementById('csi-case').value.trim();
+      const actual = parseFloat(document.getElementById('csi-actual').value);
+      const rca = document.getElementById('csi-rca').value.trim();
+      const action = document.getElementById('csi-action').value.trim();
+
+      if (!caseId || isNaN(actual) || !rca || !action) {
+        showToast('Mohon lengkapi seluruh form CSI.');
+        return;
+      }
+
+      const periodVal = document.getElementById('global-period').value;
+      const period = periodVal === 'ALL' ? '2026-11' : periodVal;
+
+      if (isEdit && editingId) {
+        const idx = store.csi.findIndex(x => x.id === editingId);
+        if (idx !== -1) {
+          store.csi[idx] = { ...store.csi[idx], code, caseId, actual, rca, action, target: def.target, unit: def.unit, op: def.op };
+          showToast('Catatan CSI berhasil diperbarui.');
+        }
+      } else {
+        store.csi.unshift({ id: Date.now(), period, code, caseId, rca, actual, target: def.target, unit: def.unit, op: def.op, action });
+        showToast('Catatan perbaikan CSI tersimpan.');
+      }
+
+      editingId = null;
+      saveStore();
+      renderCurrentPage();
+    }
+
+    function loadCsiToForm(id) {
+      const item = store.csi.find(x => x.id === id);
+      if (!item) return;
+      editingId = id;
+      renderCurrentPage();
+      document.getElementById('csi-code').value = item.code;
+      document.getElementById('csi-case').value = item.caseId;
+      document.getElementById('csi-actual').value = item.actual;
+      document.getElementById('csi-rca').value = item.rca;
+      document.getElementById('csi-action').value = item.action;
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      renderCurrentPage();
+    }
+
+    function deleteRecord(bucket, id) {
+      if (confirm('Hapus data ini?')) {
+        store[bucket] = store[bucket].filter(x => x.id !== id);
+        if (editingId === id) editingId = null;
+        saveStore();
+        renderCurrentPage();
+        showToast('Data dihapus.');
+      }
+    }
+
+    // =========================================================================
+    // 9. HALAMAN SERVICE REPORTING
+    // =========================================================================
+    let reportLevel = 'operational';
+
+    function renderReportingPage() {
+      const levels = {
+        operational: {
+          title: 'Operational Report (Harian / Mingguan)',
+          audience: 'Tim Operasional, IT Support, Customer Service & Seller Management',
+          focus: 'Pemantauan tiket gangguan sinkronisasi, waktu update stok penjual, dan respons keluhan harian.',
+          items: filterByPeriod(store.operation).map(x => ({
+            code: KPI_DEFINITIONS.operation_tabs[x.tab].code,
+            name: KPI_DEFINITIONS.operation_tabs[x.tab].indicator,
+            obj: `${x.ticket} (${x.store})`,
+            actual: `${x.actual} ${x.unit}`,
+            target: `${x.op} ${x.target} ${x.unit}`,
+            status: evaluateStatus(x.actual, x.target, x.op)
+          }))
+        },
+        tactical: {
+          title: 'Tactical Report (Bulanan untuk Manajer)',
+          audience: 'Service Manager, Product Manager, QA Lead & Database Lead',
+          focus: 'Evaluasi akurasi stok fisik vs aplikasi, keandalan integrasi API, pengujian QA, dan progres PDCA.',
+          items: [
+            ...filterByPeriod(store.design),
+            ...filterByPeriod(store.transition),
+            ...filterByPeriod(store.csi)
+          ].map(x => ({
+            code: x.code,
+            name: x.entity || x.caseId,
+            obj: x.pic || x.rca,
+            actual: `${x.actual} ${x.unit}`,
+            target: `${x.op} ${x.target} ${x.unit}`,
+            status: evaluateStatus(x.actual, x.target, x.op)
+          }))
+        },
+        strategic: {
+          title: 'Strategic Report (Kuartal / Semester untuk Eksekutif)',
+          audience: 'VP Operations, Head of Marketplace & Manajemen Eksekutif Blibli',
+          focus: 'Dampak strategi sinkronisasi stok terhadap penurunan pembatalan pesanan, adopsi penjual, dan CSAT.',
+          items: filterByPeriod(store.strategy).map(x => ({
+            code: x.code,
+            name: (KPI_DEFINITIONS.strategy.find(d => d.code === x.code) || {}).name || x.code,
+            obj: x.entity,
+            actual: `${x.actual} ${x.unit}`,
+            target: `${x.op} ${x.target} ${x.unit}`,
+            status: evaluateStatus(x.actual, x.target, x.op)
+          }))
+        }
+      };
+
+      const cur = levels[reportLevel];
+      const rows = cur.items.map((r, i) => `
+        <tr class="border-b border-slate-200 hover:bg-slate-50/70 transition">
+          <td class="py-3 px-4 text-xs">${i + 1}</td>
+          <td class="py-3 px-4 font-mono text-xs font-bold">${escapeHtml(r.code)}</td>
+          <td class="py-3 px-4 text-sm font-semibold">${escapeHtml(r.name)}</td>
+          <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(r.obj)}</td>
+          <td class="py-3 px-4 text-sm font-extrabold">${escapeHtml(r.actual)}</td>
+          <td class="py-3 px-4 text-xs">${escapeHtml(r.target)}</td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${r.status.cls}">${r.status.label}</span></td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="no-print motion-card glass-card p-5 rounded-2xl mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="reportLevel='operational'; renderCurrentPage();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${reportLevel === 'operational' ? 'blibli-blue text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              1. Operational Report
+            </button>
+            <button onclick="reportLevel='tactical'; renderCurrentPage();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${reportLevel === 'tactical' ? 'blibli-blue text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              2. Tactical Report
+            </button>
+            <button onclick="reportLevel='strategic'; renderCurrentPage();" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${reportLevel === 'strategic' ? 'blibli-blue text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              3. Strategic Report
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportCsv()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 transition">
+              ⬇ Export CSV
+            </button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition shadow-sm">
+              🖨 Cetak / Simpan PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Dokumen Laporan -->
+        <div class="motion-card glass-card p-6 md:p-8 rounded-2xl">
+          <div class="border-b-2 border-[#0095DA] pb-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-[#0095DA]">BLIBLI CONTINUAL SERVICE IMPROVEMENT REPORT</div>
+              <h3 class="split-words text-xl font-extrabold text-slate-900 mt-1">${cur.title}</h3>
+            </div>
+            <div class="text-xs text-slate-500 text-left sm:text-right">
+              <div>Periode: <strong>${document.getElementById('global-period').value}</strong></div>
+              <div>Tanggal Cetak: 26 November 2026</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 text-xs">
+            <div><span class="text-slate-400 block mb-0.5">Pemangku Kepentingan (Audience):</span><strong class="text-slate-800">${cur.audience}</strong></div>
+            <div><span class="text-slate-400 block mb-0.5">Fokus Evaluasi Layanan:</span><strong class="text-slate-800">${cur.focus}</strong></div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase border-y border-slate-300">
+                  <th class="py-3 px-4">No</th>
+                  <th class="py-3 px-4">Kode</th>
+                  <th class="py-3 px-4">Indikator / Kasus</th>
+                  <th class="py-3 px-4">Detail / PIC</th>
+                  <th class="py-3 px-4">Capaian</th>
+                  <th class="py-3 px-4">Target</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportCsv() {
+      const lines = [['Tahap', 'Kode', 'Objek/Tiket', 'Capaian', 'Target', 'Satuan', 'Status']];
+      ['strategy', 'design', 'transition'].forEach(stage => {
+        store[stage].forEach(r => {
+          const st = evaluateStatus(r.actual, r.target, r.op).label;
+          lines.push([stage.toUpperCase(), r.code, `"${r.entity}"`, r.actual, `${r.op} ${r.target}`, r.unit, st]);
+        });
+      });
+      store.operation.forEach(r => {
+        const st = evaluateStatus(r.actual, r.target, r.op).label;
+        lines.push(['OPERATION', KPI_DEFINITIONS.operation_tabs[r.tab].code, `"${r.ticket} - ${r.store}"`, r.actual, `${r.op} ${r.target}`, r.unit, st]);
+      });
+      store.csi.forEach(r => {
+        const st = evaluateStatus(r.actual, r.target, r.op).label;
+        lines.push(['CSI', r.code, `"${r.caseId}"`, r.actual, `${r.op} ${r.target}`, r.unit, st]);
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + lines.map(e => e.join(',')).join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', 'Blibli_CSI_KPI_Review_2026.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      showToast('File CSV berhasil diunduh.');
+    }
+
+    // =========================================================================
+    // 10. ENGINE ANIMASI: PARALLAX, PINNED + HORIZONTAL SCROLL, WORD REVEAL, & MOTION
+    // =========================================================================
+    function initAllAnimations() {
+      // Bersihkan ScrollTrigger lama saat berpindah halaman SPA
+      ScrollTrigger.getAll().forEach(t => t.kill());
+
+      // A. PARALLAX EFFECT PADA HERO HEADER (GSAP + ScrollTrigger)
+      const heroWrapper = document.getElementById('hero-parallax-wrapper');
+      if (heroWrapper) {
+        gsap.to('#parallax-orb-1', {
+          y: 90,
+          x: -30,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroWrapper,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+        gsap.to('#parallax-orb-2', {
+          y: -70,
+          x: 40,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroWrapper,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+        gsap.to('#parallax-content', {
+          y: 35,
+          opacity: 0.75,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroWrapper,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      }
+
+      // B. JUDUL MUNCUL PER KATA SAAT DI-SCROLL (GSAP + ScrollTrigger)
+      document.querySelectorAll('.split-words').forEach(heading => {
+        const rawText = heading.textContent.trim();
+        const words = rawText.split(/\s+/);
+        heading.innerHTML = words
+          .map(w => `<span class="word-wrap"><span class="word-inner">${escapeHtml(w)}</span></span>`)
+          .join(' ');
+
+        const innerWords = heading.querySelectorAll('.word-inner');
+        gsap.to(innerWords, {
+          y: '0%',
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 92%',
+            toggleActions: 'play none none reverse'
+          }
+        });
+      });
+
+      // C. PINNED SECTION + HORIZONTAL SCROLL (GSAP + ScrollTrigger)
+      const pinSection = document.getElementById('itil-horizontal-pin');
+      const track = document.getElementById('itil-horizontal-track');
+      if (pinSection && track) {
+        const getScrollAmount = () => -(track.scrollWidth - pinSection.clientWidth + 64);
+
+        if (track.scrollWidth > pinSection.clientWidth) {
+          gsap.to(track, {
+            x: getScrollAmount,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: pinSection,
+              start: 'top 14%',
+              end: () => `+=${Math.abs(getScrollAmount()) + 200}`,
+              pin: true,
+              scrub: 1,
+              invalidateOnRefresh: true
+            }
+          });
+        }
+      }
+
+      // D. MOTION ONE: ANIMASI MASUK CARD (STAGGER) & HOVER INTERAKTIF
+      if (window.Motion) {
+        const { animate, hover, inView } = Motion;
+        const cards = document.querySelectorAll('.motion-card');
+
+        cards.forEach((card, index) => {
+          // 1. Animasi Masuk saat Card masuk viewport
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(24px) scale(0.98)';
+
+          inView(card, () => {
+            animate(
+              card,
+              { opacity: [0, 1], y: [24, 0], scale: [0.98, 1] },
+              {
+                duration: 0.55,
+                delay: (index % 5) * 0.07,
+                easing: [0.22, 1, 0.36, 1]
+              }
+            );
+          }, { amount: 0.1 });
+
+          // 2. Animasi Hover & Press pada Card
+          hover(card, (element) => {
+            animate(
+              element,
+              { y: -5, scale: 1.012, boxShadow: '0 18px 35px -10px rgba(0, 149, 218, 0.18)' },
+              { duration: 0.25, easing: 'ease-out' }
+            );
+            return () => {
+              animate(
+                element,
+                { y: 0, scale: 1, boxShadow: '0 4px 20px -2px rgba(15, 23, 42, 0.04)' },
+                { duration: 0.25, easing: 'ease-out' }
+              );
+            };
+          });
+        });
+      }
+
+      ScrollTrigger.refresh();
+    }
+
+    // Inisialisasi awal aplikasi
+    switchPage('dashboard');
+  </script>
+</body>
+</html>
