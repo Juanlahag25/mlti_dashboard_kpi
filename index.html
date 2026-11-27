@@ -49,7 +49,7 @@
 
     /* Kartu Modern Glassmorphism */
     .glass-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(226, 232, 240, 0.95);
       box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
@@ -433,7 +433,7 @@
     }
 
     // =========================================================================
-    // 5. RENDER DASHBOARD UTAMA (CURSOR-INTERACTIVE HORIZONTAL + ALL CARDS VISIBLE)
+    // 5. RENDER DASHBOARD UTAMA (ANTI-KETIMPA + CURSOR-INTERACTIVE HORIZONTAL)
     // =========================================================================
     function renderDashboard() {
       const allRecords = [
@@ -536,8 +536,8 @@
           </div>
         </div>
 
-        <!-- PINNED + CURSOR-INTERACTIVE HORIZONTAL SCROLL (TANPA RUANG KOSONG DI BAWAH) -->
-        <section id="itil-horizontal-pin" class="mb-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#004A77] p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <!-- PINNED + CURSOR-INTERACTIVE HORIZONTAL SCROLL (DENGAN PINSPACING PROPER AGAR TIDAK KETIMPA) -->
+        <section id="itil-horizontal-pin" class="relative z-10 mb-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-[#004A77] p-6 sm:p-8 text-white shadow-xl overflow-hidden">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
             <div>
               <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300">INTERACTIVE LIFECYCLE EXPLORER • ARAHKAN KURSOR &amp; SCROLL</span>
@@ -564,8 +564,8 @@
           </div>
         </section>
 
-        <!-- Daftar Peringatan / Evaluasi CSI (Langsung Tampil Tanpa Tertutup Ruang Kosong) -->
-        <div class="motion-card glass-card rounded-2xl overflow-hidden">
+        <!-- Daftar Peringatan / Evaluasi CSI (Posisi Normal di Bawah, Tidak Pernah Menimpa) -->
+        <div class="motion-card glass-card rounded-2xl overflow-hidden relative z-10">
           <div class="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="split-words font-extrabold text-lg text-slate-900">Daftar Peringatan &amp; Evaluasi Deviasi Target</h3>
@@ -1359,19 +1359,19 @@
         );
       });
 
-      // 3. CURSOR-INTERACTIVE HORIZONTAL SCROLL + PINNED SECTION (TANPA SPACER KOSONG DI BAWAH)
+      // 3. CURSOR-INTERACTIVE HORIZONTAL SCROLL + PINNED SECTION (ANTI-KETIMPA)
       const pinBox = document.getElementById('itil-horizontal-pin');
       const hViewport = document.getElementById('itil-horizontal-viewport');
       const hProgress = document.getElementById('itil-horizontal-progress');
 
       if (pinBox && hViewport) {
-        // Pinned subtly saat melintas tanpa menambah whitespace kosong di bawah
+        // pinSpacing: true agar mendorong elemen di bawahnya dan TIDAK pernah ketimpa
         ScrollTrigger.create({
           trigger: pinBox,
-          start: 'top 12%',
-          end: '+=160',
+          start: 'top 14%',
+          end: '+=110',
           pin: true,
-          pinSpacing: false
+          pinSpacing: true
         });
 
         // Update progress bar saat digeser horizontal
@@ -1393,7 +1393,6 @@
           const atStart = hViewport.scrollLeft <= 1 && delta < 0;
           const atEnd = hViewport.scrollLeft >= maxScroll - 1 && delta > 0;
 
-          // Jika belum mentok kiri/kanan, tahan vertical scroll dan geser horizontal sesuai posisi kursor
           if (!atStart && !atEnd) {
             e.preventDefault();
             e.stopPropagation();
@@ -1426,7 +1425,6 @@
         const cards = document.querySelectorAll('.motion-card');
 
         cards.forEach((card, index) => {
-          // Pastikan SEMUA kotak mendapatkan animasi masuk (tidak ada yang macet di opacity 0)
           animate(
             card,
             { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
@@ -1437,7 +1435,6 @@
             }
           );
 
-          // Animasi Hover pada setiap kotak
           hover(card, (element) => {
             animate(
               element,
